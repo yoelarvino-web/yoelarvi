@@ -1,0 +1,26 @@
+CREATE DATABASE IF NOT EXISTS alumnitelkom;
+USE alumnitelkom;
+
+-- Tabel Users
+CREATE TABLE users (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('user', 'admin', 'superadmin') DEFAULT 'user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabel Alumni
+CREATE TABLE alumni (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    user_id INT(11),
+    nama VARCHAR(100) NOT NULL,
+    jurusan ENUM('RPL', 'TKJ', 'TJAT', 'ANIMASI') NOT NULL,
+    tahun_lulus YEAR NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Insert default superadmin
+INSERT INTO users (nama_lengkap, username, password, role) 
+VALUES ('Super Admin', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'superadmin');
